@@ -1,0 +1,107 @@
+/*
+  YNXXG - Black & White Gothic Xbox Controller Skin
+  For GamePad Viewer (Xbox One / Xbox Series layout)
+  Keep this CSS and ynxxg-controller.png in the same published folder.
+*/
+
+.controller.custom {
+  position: relative !important;
+  width: 768px !important;
+  height: 432px !important;
+  background: url("./ynxxg-controller.png") center center / 100% 100% no-repeat !important;
+  overflow: visible !important;
+}
+
+/* The artwork already contains the button labels and stick artwork.
+   These overlays only appear while inputs are pressed. */
+.controller.custom .button,
+.controller.custom .stick,
+.controller.custom .face,
+.controller.custom .trigger,
+.controller.custom .bumper,
+.controller.custom .back,
+.controller.custom .start,
+.controller.custom .meta {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Face-button press glow: positions follow the supplied 768x432 artwork. */
+.controller.custom .abxy {
+  position: absolute !important;
+  left: 69.5% !important;
+  top: 15.5% !important;
+  width: 21% !important;
+  height: 38% !important;
+}
+.controller.custom .abxy .button {
+  width: 15% !important;
+  height: 22% !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  border: 0 !important;
+  transition: background .06s, box-shadow .06s;
+}
+.controller.custom .abxy .button.pressed {
+  background: rgba(255,255,255,.24) !important;
+  box-shadow: 0 0 9px 4px rgba(255,255,255,.85), inset 0 0 8px rgba(255,255,255,.7) !important;
+  margin: 0 !important;
+}
+.controller.custom .abxy .a { left: 42% !important; top: 55% !important; }
+.controller.custom .abxy .b { right: 0 !important; top: 24% !important; }
+.controller.custom .abxy .x { left: 0 !important; top: 24% !important; }
+.controller.custom .abxy .y { left: 42% !important; top: 0 !important; }
+
+/* D-pad: subtle white glow when a direction is held. */
+.controller.custom .dpad {
+  position: absolute !important;
+  left: 31.5% !important;
+  top: 49% !important;
+  width: 15% !important;
+  height: 31% !important;
+}
+.controller.custom .dpad .face {
+  background: transparent !important;
+}
+.controller.custom .dpad .face.pressed {
+  background: rgba(255,255,255,.28) !important;
+  box-shadow: 0 0 8px rgba(255,255,255,.9) !important;
+}
+
+/* Analog movement indicators. */
+.controller.custom .sticks {
+  position: absolute !important;
+  left: 18% !important;
+  top: 24% !important;
+  width: 52% !important;
+  height: 48% !important;
+}
+.controller.custom .stick {
+  width: 12% !important;
+  height: 26% !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  border: 2px solid transparent !important;
+}
+.controller.custom .stick.pressed {
+  background: rgba(255,255,255,.13) !important;
+  border-color: rgba(255,255,255,.9) !important;
+  box-shadow: 0 0 12px rgba(255,255,255,.8) !important;
+}
+.controller.custom .stick.left { left: 4% !important; top: 2% !important; }
+.controller.custom .stick.right { left: 66% !important; top: 53% !important; }
+
+/* Shoulder / menu indicators are kept unobtrusive so the artwork stays clean. */
+.controller.custom .bumpers,
+.controller.custom .triggers,
+.controller.custom .arrows {
+  opacity: 0;
+}
+.controller.custom .bumper.pressed,
+.controller.custom .trigger.pressed,
+.controller.custom .back.pressed,
+.controller.custom .start.pressed,
+.controller.custom .meta.pressed {
+  opacity: 1 !important;
+  filter: brightness(2) drop-shadow(0 0 5px white);
+}
